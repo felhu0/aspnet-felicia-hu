@@ -1,0 +1,79 @@
+﻿@model Presentation.WebApp.Areas.Admin.Models.CreateSessionForm
+
+@{
+    ViewData["Title"] = "Create Session";
+}
+
+<section class="admin-session-form">
+    <div class="admin-session-form-header">
+        <h2>Create Session</h2>
+        <p>Add a new training session for members.</p>
+        <hr />
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(TempData["CreateSessionMessage"]?.ToString()))
+    {
+        <div class="membership-message membership-message-success">
+            @TempData["CreateSessionMessage"]
+        </div>
+    }
+
+    <form id="create-session-form" method="post" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div data-type="title" class="form-group">
+            <label class="form-label" asp-for="Title"></label>
+            <input class="form-input" asp-for="Title" />
+            <span class="field-validation" asp-validation-for="Title"></span>
+        </div>
+
+        <div data-type="instructor" class="form-group">
+            <label class="form-label" asp-for="Instructor"></label>
+            <input class="form-input" asp-for="Instructor" />
+            <span class="field-validation" asp-validation-for="Instructor"></span>
+        </div>
+
+        <div data-type="category" class="form-group">
+            <label class="form-label" asp-for="Category"></label>
+            <input class="form-input" asp-for="Category" />
+            <span class="field-validation" asp-validation-for="Category"></span>
+        </div>
+
+        <div data-type="date" class="form-group">
+            <label class="form-label" asp-for="Date"></label>
+            <input class="form-input" asp-for="Date" type="date" />
+            <span class="field-validation" asp-validation-for="Date"></span>
+        </div>
+
+        <div data-type="starttime" class="form-group">
+            <label class="form-label" asp-for="StartTime"></label>
+            <input class="form-input" asp-for="StartTime" type="time" />
+            <span class="field-validation" asp-validation-for="StartTime"></span>
+        </div>
+
+        <div data-type="endtime" class="form-group">
+            <label class="form-label" asp-for="EndTime"></label>
+            <input class="form-input" asp-for="EndTime" type="time" />
+            <span class="field-validation" asp-validation-for="EndTime"></span>
+        </div>
+
+        <div data-type="capacity" class="form-group">
+            <label class="form-label" asp-for="MaxCapacity"></label>
+            <input class="form-input" asp-for="MaxCapacity" type="number" />
+            <span class="field-validation" asp-validation-for="MaxCapacity"></span>
+        </div>
+
+        <div data-type="description" class="form-group">
+            <label class="form-label" asp-for="Description"></label>
+            <textarea class="form-textarea" asp-for="Description" rows="5"></textarea>
+            <span class="field-validation" asp-validation-for="Description"></span>
+        </div>
+
+        <div data-type="submit" class="form-group">
+            <button class="btn" type="submit">Create Session</button>
+        </div>
+
+        <div data-type="error" class="form-errormessage" asp-validation-summary="ModelOnly"></div>
+    </form>
+</section>
+

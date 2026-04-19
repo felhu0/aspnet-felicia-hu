@@ -1,0 +1,60 @@
+﻿@{
+    var pageTitle = ViewData["Title"]?.ToString();
+    var title = !string.IsNullOrWhiteSpace(pageTitle) ? $"{pageTitle} | Admin Center - CoreFitness" : "Admin Center - CoreFitness | Gym & Fitness Center";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/admin-site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin/create-session.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="admin-layout">
+        <header>
+            <partial name="_AdminHeaderSection" />
+        </header>
+        <aside class="admin-sidebar">
+            <nav class="admin-menu">
+                <div class="admin-menu__title">
+                    Options Menu
+                </div>
+
+                <ul class="admin-menu__group">
+                    <li class="admin-menu__group-title">Overview</li>
+                    <li class="admin-menu__item">
+                        <a class="admin-menu__link active" asp-area="Admin" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                    </li>
+                    <li class="admin-menu__item">
+                        <a class="admin-menu__link" asp-area="Admin" asp-controller="Admin" asp-action="Messages">Messages</a>
+                    </li>
+                </ul>
+
+                <ul class="admin-menu__group">
+                    <li class="admin-menu__group-title">Management</li>
+                    <li class="admin-menu__item">
+                        <a class="admin-menu__link" asp-area="Admin" asp-controller="AdminMembers" asp-action="Index">Members</a>
+                    </li>
+                    <li class="admin-menu__item">
+                        <a class="admin-menu__link" asp-area="Admin" asp-controller="AdminSessions" asp-action="Index">Sessions</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

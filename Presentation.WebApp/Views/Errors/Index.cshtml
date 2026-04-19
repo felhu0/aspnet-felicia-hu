@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Page Not Found";
+}
+
+<section class="error-page">
+    <div class="error-page-content">
+        <img class="error-page-image" src="~/images/404-error-image.png" alt="Page not found" />
+
+        <h1 class="error-page-title">Oops! page not found</h1>
+        <p >The page you are looking for does not exists.</p>
+
+        <a class="btn accent" asp-controller="Home" asp-action="Index">
+            Back to Homepage
+        </a>
+    </div>
+</section>

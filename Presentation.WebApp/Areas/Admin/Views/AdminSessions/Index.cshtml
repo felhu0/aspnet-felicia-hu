@@ -1,0 +1,70 @@
+﻿@using Application.Dtos.Sessions
+@model IEnumerable<SessionDto>
+
+@{
+    ViewData["Title"] = "Manage Sessions";
+}
+
+<section class="admin-sessions">
+    <div class="admin-sessions-header">
+        <div>
+            <h2>Manage Sessions</h2>
+            <p>Create, manage and remove training sessions for your members.</p>
+        </div>
+
+        <a asp-area="Admin" asp-controller="AdminSessions" asp-action="Create" class="btn">
+            Add Session
+        </a>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(TempData["SessionsIndexMessage"]?.ToString()))
+    {
+        <div class="membership-message membership-message-success">
+            @TempData["SessionsIndexMessage"]
+        </div>
+    }
+
+    <div class="admin-sessions-grid">
+        @foreach (var session in Model)
+        {
+            <article class="session-card">
+                <div class="session-card-top">
+                    <span class="session-category">@session.Category</span>
+                    <span class="session-date">@session.Date.ToString("yyyy-MM-dd")</span>
+                </div>
+
+                <h3>@session.Title</h3>
+                <p class="session-description">
+                    @session.Description
+                </p>
+
+                <div class="session-info">
+                    <div class="session-info-item">
+                        <span class="label">Instructor</span>
+                        <span class="value">@session.Instructor</span>
+                    </div>
+
+                    <div class="session-info-item">
+                        <span class="label">Time</span>
+                        <span class="value">@session.StartTime - @session.EndTime</span>
+                    </div>
+
+                    <div class="session-info-item">
+                        <span class="label">Capacity</span>
+                        <span class="value">@session.MaxCapacity</span>
+                    </div>
+                </div>
+
+                <form asp-area="Admin"
+                      asp-controller="AdminSessions"
+                      asp-action="Delete"
+                      asp-route-id="@session.Id"
+                      method="post"
+                      class="session-actions">
+                    @Html.AntiForgeryToken()
+
+                    <button class="btn" type="submit">Delete</button>
+                </form>
+            </article>
+        }
+    </div>
+</section>

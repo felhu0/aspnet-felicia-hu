@@ -1,0 +1,57 @@
+﻿@using Presentation.WebApp.Areas.Account.Models
+@model AccountMembershipViewModel
+
+@{
+    ViewData["Title"] = "My Membership";
+}
+
+<section class="account-membership">
+    <div class="account-membership__header">
+        <h3>My Membership</h3>
+        <hr />
+        <p>
+            Here you can see details about your current membership and your active plan.
+        </p>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="account-membership__message account-membership__message--error">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <div class="account-membership__card">
+            <div class="account-membership__badge">
+                @(Model.IsActive ? "Active Membership" : "Inactive Membership")
+            </div>
+
+            <div class="account-membership__grid">
+                <div class="account-membership__item">
+                    <span class="account-membership__label">Membership Type</span>
+                    <span class="account-membership__value">@Model.MembershipType</span>
+                </div>
+
+                <div class="account-membership__item">
+                    <span class="account-membership__label">Price</span>
+                    <span class="account-membership__value">@Model.Price SEK / month</span>
+                </div>
+
+                <div class="account-membership__item">
+                    <span class="account-membership__label">Status</span>
+                    <span class="account-membership__value @(Model.IsActive ? "account-membership__value--active" : "")">
+                        @(Model.IsActive ? "Active" : "Inactive")
+                    </span>
+                </div>
+
+                <div class="account-membership__item">
+                    <span class="account-membership__label">Started</span>
+                    <span class="account-membership__value">@Model.Created.ToString("yyyy-MM-dd")</span>
+                </div>
+            </div>
+
+            <hr />
+        </div>
+    }
+</section>

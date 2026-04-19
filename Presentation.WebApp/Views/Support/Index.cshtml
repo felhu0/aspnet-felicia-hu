@@ -1,0 +1,165 @@
+﻿@using Presentation.WebApp.Models.Support
+@model ContactForm
+
+<section class="section__contact">
+    <div class="container">
+        <h2 class="page-title">Customer Service</h2>
+
+        <div class="contact-card">
+            <div class="contact-image-side">
+                <img src="~/images/contact-us-image.png" alt="Contact" class="contact-image" />
+
+                <div class="contact-info-box">
+                    <div class="info-item">
+                        <div class="info-icon phone"></div>
+                        <div>
+                            <div class="info-label">Phone Number</div>
+                            <div class="info-text">+(46) 8 410 521 00</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon email"></div>
+                        <div>
+                            <div class="info-label">Email Address</div>
+                            <div class="info-text">info@corefitness.se</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-side">
+                <h3>Contact Us Today</h3>
+                <p>
+                    Ready to begin your fitness journey? Contact us today and let our team help you.
+                </p>
+
+                @if (!string.IsNullOrWhiteSpace(TempData["Message"]?.ToString()))
+                {
+                    <div class="membership-message membership-message-success">
+                        @TempData["Message"]
+                    </div>
+                }
+                else
+                {
+                    <form id="contact-form" method="post" asp-action="Index" asp-controller="Support" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div data-type="firstname" class="form-group">
+                            <label class="form-label" asp-for="FirstName"></label>
+                            <input class="form-input" asp-for="FirstName" placeholder="Enter First Name" />
+                            <span class="field-validation" asp-validation-for="FirstName"></span>
+                        </div>
+
+                        <div data-type="lastname" class="form-group">
+                            <label class="form-label" asp-for="LastName"></label>
+                            <input class="form-input" asp-for="LastName" placeholder="Enter Last Name" />
+                            <span class="field-validation" asp-validation-for="LastName"></span>
+                        </div>
+
+                        <div data-type="email" class="form-group">
+                            <label class="form-label" asp-for="Email"></label>
+                            <input class="form-input" asp-for="Email" placeholder="Enter Email Address" />
+                            <span class="field-validation" asp-validation-for="Email"></span>
+                        </div>
+
+                        <div data-type="phone" class="form-group">
+                            <label class="form-label" asp-for="Phone"></label>
+                            <input class="form-input" asp-for="Phone" placeholder="Enter Phone Number" />
+                            <span class="field-validation" asp-validation-for="Phone"></span>
+                        </div>
+
+                        <div data-type="message" class="form-group">
+                            <label class="form-label" asp-for="Message"></label>
+                            <textarea class="form-input" asp-for="Message" rows="5" placeholder="Message..."></textarea>
+                            <span class="field-validation" asp-validation-for="Message"></span>
+                        </div>
+
+                        <button data-type="submit" class="btn" type="submit">Submit Message</button>
+
+                        <div data-type="error" class="form-errormessage">
+                            <span class="field-validation-error" asp-validation-for="ErrorMessage"></span>
+                        </div>
+
+                        <div asp-validation-summary="ModelOnly"></div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section__membership-faq">
+    <div class="container">
+        <div class="membership-faq-grid">
+            <div class="membership-faq-image">
+                <img src="/images/faq-image.png" alt="Man lifting weights">
+            </div>
+
+            <div class="membership-faq-content">
+                <span class="section-title">Frequently Asked Questions</span>
+                <h2>Common questions about gym and training</h2>
+
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <button class="faq-question" type="button">
+                            <span>Q1. Do I need prior gym experience to Join CoreFitness?</span>
+                            <span class="faq-icon"></span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <p>
+                                No, GymPro is designed for all fitness levels. Our trainers guide beginners with
+                                proper techniques and structured workout plans to help them start safely and confidently.
+                            </p>
+
+                            <ul class="check-list">
+                                <li class="check-list-item">
+                                    Every new member receives a personalized introduction to equipments
+                                </li>
+                                <li class="check-list-item">
+                                    Workouts are designed to grow with you, ensuring beginners can start safely.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Q2. What facilities are included with the membership?</span>
+                            <span class="faq-icon"></span>
+                        </button>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Q3. Can I try them gym before taking a membership?</span>
+                            <span class="faq-icon"></span>
+                        </button>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Q4. Are there group workout programs available?</span>
+                            <span class="faq-icon"></span>
+                        </button>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Q5. Is nutrition guidance included in the plans?</span>
+                            <span class="faq-icon"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+            const faqItem = button.closest('.faq-item');
+            faqItem.classList.toggle('active');
+        });
+    });
+</script>

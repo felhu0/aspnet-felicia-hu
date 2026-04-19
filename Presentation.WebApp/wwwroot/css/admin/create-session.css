@@ -1,0 +1,160 @@
+﻿.admin-session-form {
+    background-color: var(--section-background-color);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.admin-session-form-header {
+    margin-bottom: 2rem;
+}
+
+    .admin-session-form-header h2 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-session-form-header p {
+        margin: 0;
+        opacity: 0.75;
+        max-width: 700px;
+    }
+
+#create-session-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 1rem;
+    grid-template-areas:
+        "title"
+        "instructor"
+        "category"
+        "date"
+        "starttime"
+        "endtime"
+        "capacity"
+        "description"
+        "submit"
+        "error";
+}
+
+@media (width >= 768px) {
+    #create-session-form {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "title instructor"
+            "category date"
+            "starttime endtime"
+            "capacity capacity"
+            "description description"
+            "submit submit"
+            "error error";
+    }
+}
+
+#create-session-form [data-type="title"] {
+    grid-area: title;
+}
+
+#create-session-form [data-type="instructor"] {
+    grid-area: instructor;
+}
+
+#create-session-form [data-type="category"] {
+    grid-area: category;
+}
+
+#create-session-form [data-type="date"] {
+    grid-area: date;
+}
+
+#create-session-form [data-type="starttime"] {
+    grid-area: starttime;
+}
+
+#create-session-form [data-type="endtime"] {
+    grid-area: endtime;
+}
+
+#create-session-form [data-type="capacity"] {
+    grid-area: capacity;
+}
+
+#create-session-form [data-type="description"] {
+    grid-area: description;
+}
+
+#create-session-form [data-type="submit"] {
+    grid-area: submit;
+}
+
+#create-session-form [data-type="error"] {
+    grid-area: error;
+}
+
+#create-session-form .form-group {
+    margin-bottom: 0.75rem;
+}
+
+#create-session-form .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+#create-session-form .form-input,
+#create-session-form .form-textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background-color: var(--form-input-background-color);
+    color: var(--form-input-text-color);
+    font-size: 1rem;
+    outline: none;
+}
+
+    #create-session-form .form-input:focus,
+    #create-session-form .form-textarea:focus {
+        border-color: var(--theme-color);
+    }
+
+    #create-session-form .form-input::placeholder,
+    #create-session-form .form-textarea::placeholder {
+        opacity: 0.4;
+    }
+
+#create-session-form .form-textarea {
+    min-height: 180px;
+    resize: none;
+}
+
+#create-session-form [data-type="submit"] {
+    margin-top: 0.5rem;
+}
+
+#create-session-form .btn {
+    width: fit-content;
+}
+
+#create-session-form .field-validation-error {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--danger-color);
+}
+
+#create-session-form .validation-summary-errors,
+#create-session-form .form-errormessage {
+    color: var(--danger-color);
+    margin-top: 0.5rem;
+}
+
+    #create-session-form .validation-summary-errors ul,
+    #create-session-form .form-errormessage ul {
+        margin: 0;
+        padding-left: 1rem;
+    }
+
+@media (width <= 767px) {
+    .admin-session-form {
+        padding: 1.5rem;
+    }
+}

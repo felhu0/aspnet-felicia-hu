@@ -1,0 +1,487 @@
+﻿.account-layout {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1rem;
+    min-height: 100dvh;
+    padding: 1rem;
+}
+
+    .account-layout .page-title {
+        margin-top: 0;
+    }
+
+    .account-layout .container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        grid-template-areas: "aside main";
+        gap: 2rem;
+        align-items: start;
+    }
+
+        .account-layout .container aside {
+            grid-area: aside;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .account-layout .container main {
+            grid-area: main;
+        }
+
+.profile-image {
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--section-background-color);
+}
+
+    .profile-image img {
+        display: block;
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+    }
+
+.account-options-menu {
+    background-color: var(--section-background-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.account-options-menu__title {
+    background-color: var(--theme-color);
+    color: var(--dark-color);
+    font-family: var(--font-default);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 1rem 1.25rem;
+}
+
+.account-options-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.account-options-menu__item {
+    border-bottom: 1px solid rgba(39, 37, 47, 0.08);
+}
+
+    .account-options-menu__item:last-child {
+        border-bottom: none;
+    }
+
+.account-options-menu__link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--heading-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-color: var(--section-background-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .account-options-menu__link:hover {
+        background-color: rgba(214, 235, 49, 0.08);
+        color: var(--heading-color);
+        text-decoration: none;
+    }
+
+    .account-options-menu__link.active {
+        color: var(--theme-color);
+    }
+
+.account-options-menu__arrow {
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--dark-color);
+    opacity: 0.7;
+}
+
+.account-options-menu__form {
+    margin: 0;
+}
+
+.account-options-menu__button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-default);
+}
+
+.account-options-menu__danger {
+    padding: 1rem 1.25rem 1.25rem;
+    text-align: center;
+}
+
+    .account-options-menu__danger p {
+        margin: 0 0 0.75rem;
+        font-size: 0.7rem;
+        color: var(--text-color);
+        line-height: 1.5;
+    }
+
+.account-options-menu__remove-btn {
+    border: none;
+    background: transparent;
+    color: #d62828;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+}
+
+    .account-options-menu__remove-btn:hover {
+        text-decoration: underline;
+    }
+
+.about-me {
+    background-color: var(--section-background-color);
+    padding: 1.5rem 2rem 2rem;
+    margin-bottom: 2rem;
+    border-radius: 20px;
+}
+
+    .about-me [data-type="submit"] {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+@media (max-width: 991px) {
+    .account-layout .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "aside"
+            "main";
+    }
+}
+.form-input[type="file"] {
+    width: 100%;
+/*    padding: 0.7rem 1rem;*/
+    border-radius: 12px; 
+    background-color: var(--form-input-background-color);
+/*    border: 1px solid var(--form-input-border-color);*/
+    color: rgba(39, 37, 47, 0.45);
+    font-size: 0.9rem;
+}
+
+    .form-input[type="file"]::file-selector-button {
+        float: right;
+        padding: 0.45rem 1rem;
+        border: none;
+        border-radius: 8px;
+        background-color: #d9d9d9;
+        color: var(--dark-color);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        height: 40px;
+    }
+
+
+.my-statistics {
+    margin-bottom: 2rem;
+}
+
+    .my-statistics .title {
+        margin-bottom: 1rem;
+    }
+
+        .my-statistics .title h3 {
+            margin: 0;
+            font-size: 2rem;
+            line-height: 1.2;
+            color: var(--heading-color);
+        }
+
+.statistics-card {
+    background-color: var(--section-background-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.stat-item + .stat-item {
+    margin-top: 1rem;
+}
+
+.stat-item__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--heading-color);
+    font-weight: 500;
+}
+
+.stat-item__bar {
+    width: 100%;
+    height: 6px;
+    background-color: #eeeeee;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stat-item__progress {
+    height: 100%;
+    background-color: var(--theme-color);
+    border-radius: 999px;
+}
+
+/*account membership*/
+
+.account-membership {
+    background-color: var(--section-background-color);
+    padding: 1.5rem 2rem 2rem;
+    border-radius: 20px;
+    margin: 0 auto 2rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.account-membership__header {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+    .account-membership__header h3 {
+        margin: 0;
+        font-size: 2rem;
+        line-height: 1.2;
+        color: var(--heading-color);
+    }
+
+    .account-membership__header hr {
+        margin: 1.25rem 0 1rem;
+    }
+
+    .account-membership__header p {
+        margin: 0;
+        color: var(--text-color);
+        max-width: 600px;
+        line-height: 1.7;
+    }
+
+.account-membership__message {
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.account-membership__message--error {
+    background-color: rgba(206, 43, 43, 0.08);
+    border: 1px solid rgba(206, 43, 43, 0.2);
+    color: var(--danger-color);
+}
+
+.account-membership__card {
+    background-color: var(--light-color);
+    border: 1px solid rgba(39, 37, 47, 0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.account-membership__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--theme-color);
+    color: var(--dark-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+}
+
+.account-membership__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.account-membership__item {
+    background-color: var(--white-color);
+    border: 1px solid rgba(39, 37, 47, 0.06);
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.account-membership__label {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.account-membership__value {
+    font-size: 1rem;
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+.account-membership__value--active {
+    color: #3a7a1f;
+}
+
+.account-membership__card hr {
+    margin: 1.5rem 0 0;
+    opacity: 0.12;
+}
+
+@media (min-width: 768px) {
+    .account-membership__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.account-layout .container .account-membership {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+/*account booking*/
+.account-layout .container .account-bookings-page {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+.account-bookings-page {
+    background-color: var(--section-background-color);
+    padding: 1.5rem 2rem 2rem;
+    border-radius: 20px;
+}
+
+.account-bookings-page__header,
+.account-bookings-page__message,
+.account-bookings-page__empty-state,
+.account-bookings-page__grid {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.account-bookings-page__header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+    .account-bookings-page__header h1 {
+        margin: 0;
+    }
+
+    .account-bookings-page__header p {
+        margin: 0.75rem auto 0;
+        max-width: 620px;
+        color: var(--text-color);
+        line-height: 1.7;
+    }
+
+.account-bookings-page__message {
+    margin-bottom: 1.5rem;
+}
+
+.account-bookings-page__empty-state {
+    background-color: var(--light-color);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.account-bookings-page__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.account-bookings-page__card {
+    background-color: var(--light-color);
+    border: 1px solid rgba(39, 37, 47, 0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.account-bookings-page__card-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.account-bookings-page__date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--theme-color);
+    color: var(--dark-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+}
+
+.account-bookings-page__card h3 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+.account-bookings-page__info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.account-bookings-page__info-item {
+    background-color: var(--white-color);
+    border: 1px solid rgba(39, 37, 47, 0.06);
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.account-bookings-page__label {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.account-bookings-page__value {
+    font-size: 1rem;
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+.account-bookings-page__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+    .account-bookings-page__actions .btn {
+        width: auto;
+    }
+
+@media (min-width: 768px) {
+    .account-bookings-page__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

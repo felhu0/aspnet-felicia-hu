@@ -1,0 +1,54 @@
+﻿@using Presentation.WebApp.Models.Activity
+@model ActivitiesViewModel
+@{
+    ViewData["Title"] = "Available Classes";
+}
+
+<section class="activities-page">
+    <div class="container">
+        <div class="page-title">
+            <h1>Available Classes</h1>
+            <p>Choose a class and book your session.</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(TempData["ActivitiesMessage"]?.ToString()))
+        {
+            <div class="activities-message">
+                @TempData["ActivitiesMessage"]
+            </div>
+        }
+
+        @if (!Model.Activities.Any())
+        {
+            <div class="empty-state">
+                <p>No classes available right now.</p>
+            </div>
+        }
+        else
+        {
+            <div class="activities-list">
+                @foreach (var activity in Model.Activities)
+                {
+                    <div class="activity-card">
+                        <div class="activity-card-header">
+                            <h3>@activity.Name</h3>
+                            <span class="activity-category">@activity.Category</span>
+                        </div>
+
+                        <div class="activity-card-body">
+                            <p><strong>Date:</strong> @activity.Date.ToString("yyyy-MM-dd")</p>
+                            <p><strong>Time:</strong> @activity.StartTime.ToString(@"hh\:mm") - @activity.EndTime.ToString(@"hh\:mm")</p>
+                            <p><strong>Instructor:</strong> @activity.Instructor</p>
+                        </div>
+
+                        <form method="post"
+                              action="@Url.Action("Book", "Activities", new { sessionId = activity.Id })">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="book-btn">Book session</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>

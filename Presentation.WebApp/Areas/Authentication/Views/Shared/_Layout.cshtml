@@ -1,0 +1,36 @@
+﻿@{
+    var pageTitle = ViewData["Title"]?.ToString();
+    var title = !string.IsNullOrWhiteSpace(pageTitle) ? $"{pageTitle} | CoreFitness" : "CoreFitness | Gym & Fitness Center";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/activities/activities-site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/footer/footer-site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="auth-layout">
+        <header>
+            <partial name="Partials/Common/_HeaderSection" />
+        </header>
+        <main>
+            @RenderBody()
+        </main>
+        <footer>
+            <partial name="Partials/Common/_FooterSection" />
+        </footer>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

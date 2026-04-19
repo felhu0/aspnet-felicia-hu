@@ -1,0 +1,156 @@
+﻿@using Presentation.WebApp.Areas.Account.Models
+@model AboutMeViewModel
+@{
+    ViewData["Title"] = "My Account";
+}
+
+<aside>
+    <div class="profile-image">
+        @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
+        {
+            <img src="@Url.Content(Model.ProfileImageUrl)" alt="User Profile Image" />
+        }
+        else
+        {
+            <img src="~/images/profile-image-avatar.png" alt="user profile image" />
+        }
+    </div>
+
+    <nav class="account-options-menu">
+        <div class="account-options-menu__title">
+            Menu Options
+        </div>
+
+        <ul class="account-options-menu__list">
+            <li class="account-options-menu__item">
+                <a class="account-options-menu__link active"
+                       asp-area="Account"
+                       asp-controller="Account"
+                       asp-action="AboutMe">
+                    <span>About Me</span>
+                    <span class="account-options-menu__arrow">›</span>
+                </a>
+            </li>
+
+            <li class="account-options-menu__item">
+                <a class="account-options-menu__link"
+                       asp-area="Account"
+                       asp-controller="AccountMembership"
+                       asp-action="Index">
+                    <span>My Membership</span>
+                    <span class="account-options-menu__arrow">›</span>
+                </a>
+            </li>
+
+            <li class="account-options-menu__item">
+                <a class="account-options-menu__link"
+                       asp-area="Account"
+                       asp-controller="AccountBookings"
+                       asp-action="Index">
+                    <span>My Bookings</span>
+                    <span class="account-options-menu__arrow">›</span>
+                </a>
+            </li>
+
+            <li class="account-options-menu__item">
+                <form asp-area="Account" asp-controller="Account" asp-action="SignOut" method="post" class="account-options-menu__form">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="account-options-menu__link account-options-menu__button">
+                        <span>Sign Out</span>
+                        <span class="account-options-menu__arrow">›</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+    <div class="account-options-menu__danger">
+        <p>If you would like to cancel your account click below</p>
+
+        <form method="post" asp-area="Account" asp-controller="Account" asp-action="DeleteAccount" novalidate>
+            @Html.AntiForgeryToken()
+            <button type="submit" class="account-options-menu__remove-btn">
+                Remove Account
+            </button>
+        </form>
+    </div>
+</aside>
+<main>
+    <section class="about-me">
+        <div class="title">
+            <h3>About Me</h3>
+            <hr />
+        </div>
+        <form id="aboutMeForm" method="post" enctype="multipart/form-data" asp-area="Account" asp-controller="Account" asp-action="AboutMe" novalidate>
+            <div data-type="firstname" class="form-group">
+                <label class="form-label" asp-for="AboutMeForm.FirstName"></label>
+                <input class="form-input" asp-for="AboutMeForm.FirstName" />
+                <span class="form-field-validation" asp-validation-for="AboutMeForm.FirstName"></span>
+            </div>
+            <div data-type="lastname" class="form-group">
+                <label class="form-label" asp-for="AboutMeForm.LastName"></label>
+                <input class="form-input" asp-for="AboutMeForm.LastName" />
+                <span class="form-field-validation" asp-validation-for="AboutMeForm.LastName"></span>
+            </div>
+            <div data-type="email" class="form-group">
+                <label class="form-label" asp-for="AboutMeForm.Email"></label>
+                <input class="form-input" asp-for="AboutMeForm.Email" readonly />
+                <span class="form-field-validation" asp-validation-for="AboutMeForm.Email"></span>
+            </div>
+            <div data-type="phone" class="form-group">
+                <label class="form-label" asp-for="AboutMeForm.PhoneNumber"></label>
+                <input class="form-input" asp-for="AboutMeForm.PhoneNumber" />
+                <span class="form-field-validation" asp-validation-for="AboutMeForm.PhoneNumber"></span>
+            </div>
+            <hr />
+            <div data-type="file" class="form-group">
+                <label class="form-label" asp-for="AboutMeForm.ProfileImage"></label>
+                <input class="form-input" asp-for="AboutMeForm.ProfileImage" />
+                <span class="form-field-validation" asp-validation-for="AboutMeForm.ProfileImage"></span>
+            </div>
+
+            <div data-type="submit" class="form-group">
+                <button class="btn" type="submit">Save</button>
+            </div>
+
+            <div asp-validation-summary="ModelOnly"></div>
+            @Html.AntiForgeryToken()
+        </form>
+    </section>
+    <section class="my-statistics">
+        <div class="title">
+            <h3>My Statistics</h3>
+        </div>
+
+        <div class="statistics-card">
+            <div class="stat-item">
+                <div class="stat-item__top">
+                    <span>Check-In (last 30 days)</span>
+                    <span>25</span>
+                </div>
+                <div class="stat-item__bar">
+                    <div class="stat-item__progress" style="width: 95%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-item__top">
+                    <span>Weight Goal</span>
+                    <span>50%</span>
+                </div>
+                <div class="stat-item__bar">
+                    <div class="stat-item__progress" style="width: 50%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-item__top">
+                    <span>Current BMI</span>
+                    <span>27</span>
+                </div>
+                <div class="stat-item__bar">
+                    <div class="stat-item__progress" style="width: 64%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

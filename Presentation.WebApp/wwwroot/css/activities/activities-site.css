@@ -1,0 +1,160 @@
+﻿.activities-page {
+    padding: 4rem 1rem;
+    background-color: var(--body-background-color);
+    min-height: 100vh;
+}
+
+    .activities-page .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+.page-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+    .page-title h1 {
+        font-family: var(--font-heading);
+        font-size: 2.5rem;
+        color: var(--heading-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .page-title p {
+        font-family: var(--font-default);
+        color: var(--text-color);
+        font-size: 1rem;
+    }
+
+.activities-message {
+    background-color: var(--theme-color);
+    color: var(--dark-color);
+    border: 1px solid var(--theme-color);
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.empty-state {
+    background-color: var(--section-background-color);
+    color: var(--section-text-color);
+    text-align: center;
+    padding: 2rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--gray-color);
+}
+
+.activities-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.activity-card {
+    background-color: var(--section-background-color);
+    border: 1px solid var(--gray-color);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(39, 37, 47, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+    .activity-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(39, 37, 47, 0.12);
+        border-color: var(--border-accent-color);
+    }
+
+.activity-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+    .activity-card-header h3 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 1.35rem;
+        color: var(--heading-color);
+    }
+
+.activity-category {
+    display: inline-block;
+    background-color: var(--theme-color);
+    color: var(--dark-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.activity-card-body {
+    display: grid;
+    gap: 0.5rem;
+}
+
+    .activity-card-body p {
+        margin: 0;
+        font-family: var(--font-default);
+        color: var(--section-text-color);
+        line-height: 1.5;
+    }
+
+    .activity-card-body strong {
+        color: var(--heading-color);
+    }
+
+.activity-card form {
+    margin-top: auto;
+}
+
+.book-btn {
+    width: 100%;
+    background-color: var(--button-background-color);
+    color: var(--button-text-color);
+    border: 1px solid var(--button-border-color);
+    border-radius: 999px;
+    padding: 0.9rem 1rem;
+    font-family: var(--font-default);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .book-btn:hover {
+        background-color: var(--button-background-hover-color);
+        color: var(--button-text-hover-color);
+        border-color: var(--button-border-hover-color);
+    }
+
+    .book-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(214, 235, 49, 0.35);
+    }
+
+@media (max-width: 768px) {
+    .activities-page {
+        padding: 2.5rem 1rem;
+    }
+
+    .page-title h1 {
+        font-size: 2rem;
+    }
+
+    .activity-card {
+        padding: 1.25rem;
+    }
+
+    .activity-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
